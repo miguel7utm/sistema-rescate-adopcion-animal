@@ -249,13 +249,28 @@ body {
 
 /* AJUSTE BÁSICO PARA PANTALLAS PEQUEÑAS*/
 
+/* DISEÑO RESPONSIVE PARA TABLETAS */
 @media (max-width: 768px) {
     .rejilla-tarjetas {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .seccion {
         padding: 18px;
+    }
+
+    .encabezado {
+        padding: 20px 0;
+    }
+
+    .encabezado h1 {
+        font-size: 24px;
+    }
+
+    .navegacion ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
     }
 
     .grupo-componentes {
@@ -264,6 +279,38 @@ body {
 
     .grupo-componentes .btn {
         width: 100%;
+    }
+}
+
+/* DISEÑO RESPONSIVE PARA CELULARES */
+@media (max-width: 480px) {
+    .contenedor {
+        width: 94%;
+    }
+
+    .rejilla-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado h1 {
+        font-size: 21px;
+    }
+
+    .seccion {
+        padding: 14px;
+        margin: 16px 0;
+    }
+
+    .tarjeta-contenido {
+        padding: 14px;
+    }
+
+    .formulario {
+        width: 100%;
+    }
+
+    .btn {
+        max-width: 100%;
     }
 }
 
