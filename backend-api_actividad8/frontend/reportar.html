@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar rescate | Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Registro de animales rescatados</p>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar rescate</a></li>
+                    <li><a href="rescates.html">Listado de rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="seccion" aria-labelledby="titulo-reporte">
+            <h2 id="titulo-reporte">Reportar un nuevo rescate</h2>
+            <p>
+                Complete los siguientes campos para registrar
+                la información inicial del animal rescatado.
+            </p>
+
+            <article class="tarjeta">
+                <div class="tarjeta-contenido">
+                    <h3>Datos del rescate</h3>
+
+                    <form class="formulario" action="reportar.html" method="get">
+
+                        <div class="campo">
+                            <label for="nombre">
+                                Nombre provisional o título del caso:
+                            </label>
+                            <input type="text" id="nombre"
+                                   name="nombre" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="categoria">
+                                Categoría del animal:
+                            </label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Seleccione una categoría</option>
+                                <option value="perro">Perros</option>
+                                <option value="gato">Gatos</option>
+                                <option value="fauna">Fauna Silvestre</option>
+                            </select>
+                        </div>
+
+                        <fieldset>
+                            <legend>Nivel de urgencia médica:</legend>
+
+                            <div class="grupo-componentes">
+                                <div>
+                                    <input type="radio" id="alta"
+                                           name="urgencia" value="alta" required>
+                                    <label for="alta">Alta</label>
+                                </div>
+
+                                <div>
+                                    <input type="radio" id="media"
+                                           name="urgencia" value="media">
+                                    <label for="media">Media</label>
+                                </div>
+
+                                <div>
+                                    <input type="radio" id="baja"
+                                           name="urgencia" value="baja">
+                                    <label for="baja">Baja</label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="campo">
+                            <label for="descripcion">
+                                Descripción del estado del animal:
+                            </label>
+                            <textarea id="descripcion"
+                                      name="descripcion"
+                                      rows="6" required></textarea>
+                        </div>
+
+                        <div class="grupo-componentes">
+                            <button class="btn btn-primary" type="submit">
+                                Enviar reporte
+                            </button>
+
+                            <button class="btn btn-danger" type="reset">
+                                Limpiar formulario
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>
+            Sistema de Control de Rescate y Adopción Animal
+            - Proyecto académico UTM 2026
+        </p>
+    </footer>
+
+</body>
+</html>
+
