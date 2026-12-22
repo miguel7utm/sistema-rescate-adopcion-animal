@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -41,22 +42,22 @@
 
                 <article class="tarjeta">
                     <div class="tarjeta-contenido">
-                        <h3>Animales rescatados</h3>
-                        <p>15 casos registrados (datos de ejemplo).</p>
+                        <h3>Rescates registrados</h3>
+                        <p id="total-rescates">Cargando...</p>
                     </div>
                 </article>
 
                 <article class="tarjeta">
                     <div class="tarjeta-contenido">
                         <h3>Animales en atención médica</h3>
-                        <p>5 animales en seguimiento veterinario.</p>
+                        <p id="total-tratamiento">Cargando...</p>
                     </div>
                 </article>
 
                 <article class="tarjeta">
                     <div class="tarjeta-contenido">
                         <h3>Animales disponibles para adopción</h3>
-                        <p>8 animales esperando un hogar.</p>
+                        <p id="total-adopcion">Cargando...</p>
                     </div>
                 </article>
 
@@ -79,6 +80,52 @@
             - Proyecto académico UTM 2026
         </p>
     </footer>
+
+    <script>
+        const totalRescates = document.getElementById('total-rescates');
+        const totalTratamiento = document.getElementById('total-tratamiento');
+        const totalAdopcion = document.getElementById('total-adopcion');
+
+        async function cargarResumen() {
+            try {
+                const respuesta = await fetch('/rescates');
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudo consultar la información.');
+                }
+
+                const rescates = await respuesta.json();
+
+                const cantidadTotal = rescates.length;
+
+                const cantidadTratamiento = rescates.filter(
+                    rescate => rescate.estado === 'En Tratamiento'
+                ).length;
+
+                const cantidadAdopcion = rescates.filter(
+                    rescate => rescate.estado === 'En Adopción'
+                ).length;
+
+                totalRescates.textContent =
+                    cantidadTotal + ' casos registrados.';
+
+                totalTratamiento.textContent =
+                    cantidadTratamiento + ' animales en seguimiento veterinario.';
+
+                totalAdopcion.textContent =
+                    cantidadAdopcion + ' animales esperando un hogar.';
+
+            } catch (error) {
+                totalRescates.textContent = 'No disponible.';
+                totalTratamiento.textContent = 'No disponible.';
+                totalAdopcion.textContent = 'No disponible.';
+
+                console.error('Error al cargar el resumen:', error);
+            }
+        }
+
+        cargarResumen();
+    </script>
 
 </body>
 </html>

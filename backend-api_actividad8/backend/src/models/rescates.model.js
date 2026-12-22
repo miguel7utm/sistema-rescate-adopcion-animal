@@ -2,7 +2,7 @@ const pool = require('../config/database');
 
 // Consultar todos los rescates
 const obtenerRescates = async () => {
-    const consulta = 'SELECT * FROM rescates ORDER BY id DESC';
+    const consulta = 'SELECT * FROM rescates ORDER BY id ASC';
     const resultado = await pool.query(consulta);
     return resultado.rows;
 };

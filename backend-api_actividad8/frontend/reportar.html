@@ -36,14 +36,14 @@
                 <div class="tarjeta-contenido">
                     <h3>Datos del rescate</h3>
 
-                    <form class="formulario" action="reportar.html" method="get">
+                    <form class="formulario" id="formulario-rescate">
 
                         <div class="campo">
                             <label for="nombre">
                                 Nombre provisional o título del caso:
                             </label>
                             <input type="text" id="nombre"
-                                   name="nombre" required>
+                                   name="nombre" maxlength="150" required>
                         </div>
 
                         <div class="campo">
@@ -52,9 +52,9 @@
                             </label>
                             <select id="categoria" name="categoria" required>
                                 <option value="">Seleccione una categoría</option>
-                                <option value="perro">Perros</option>
-                                <option value="gato">Gatos</option>
-                                <option value="fauna">Fauna Silvestre</option>
+                                <option value="Perro">Perros</option>
+                                <option value="Gato">Gatos</option>
+                                <option value="Silvestre">Fauna Silvestre</option>
                             </select>
                         </div>
 
@@ -64,19 +64,19 @@
                             <div class="grupo-componentes">
                                 <div>
                                     <input type="radio" id="alta"
-                                           name="urgencia" value="alta" required>
+                                           name="urgencia" value="Alta" required>
                                     <label for="alta">Alta</label>
                                 </div>
 
                                 <div>
                                     <input type="radio" id="media"
-                                           name="urgencia" value="media">
+                                           name="urgencia" value="Media">
                                     <label for="media">Media</label>
                                 </div>
 
                                 <div>
                                     <input type="radio" id="baja"
-                                           name="urgencia" value="baja">
+                                           name="urgencia" value="Baja">
                                     <label for="baja">Baja</label>
                                 </div>
                             </div>
@@ -90,6 +90,9 @@
                                       name="descripcion"
                                       rows="6" required></textarea>
                         </div>
+
+                        <div id="mensaje-rescate"
+                             role="status" aria-live="polite"></div>
 
                         <div class="grupo-componentes">
                             <button class="btn btn-primary" type="submit">
@@ -114,6 +117,54 @@
         </p>
     </footer>
 
+    <script>
+        const formulario = document.getElementById('formulario-rescate');
+        const mensaje = document.getElementById('mensaje-rescate');
+
+        formulario.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            const datos = {
+                titulo: document.getElementById('nombre').value.trim(),
+                descripcion: document.getElementById('descripcion').value.trim(),
+                categoria: document.getElementById('categoria').value,
+                urgencia: formulario.querySelector(
+                    'input[name="urgencia"]:checked'
+                ).value
+            };
+
+            mensaje.textContent = 'Registrando rescate...';
+
+            try {
+                const respuesta = await fetch('/rescates', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        resultado.mensaje || 'No se pudo registrar el rescate.'
+                    );
+                }
+
+                mensaje.textContent =
+                    'Rescate registrado correctamente. Número de registro: ' +
+                    resultado.id;
+
+                formulario.reset();
+
+            } catch (error) {
+                mensaje.textContent =
+                    'Error al registrar el rescate: ' + error.message;
+            }
+        });
+
+    </script>
+
 </body>
 </html>
-
