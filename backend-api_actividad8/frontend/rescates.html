@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Rescates - Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Gestión de rescates y protección animal</p>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar rescate</a></li>
+                    <li><a href="rescates.html">Listado de rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="seccion">
+            <h2>Listado de rescates</h2>
+            <p>Consulta de los casos de rescate del sistema.</p>
+
+            <div class="tarjeta">
+                <div class="tarjeta-contenido">
+
+                    <div class="tabla-responsive">
+                        <table>
+                            <caption>Casos de rescate registrados</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Código</th>
+                                    <th scope="col">Nombre del caso</th>
+                                    <th scope="col">Tipo de animal</th>
+                                    <th scope="col">Urgencia</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-rescates">
+                                <tr>
+                                    <td colspan="5">Cargando rescates...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <article class="seccion tarjeta">
+            <div class="tarjeta-contenido">
+                <h2>Información de los rescates</h2>
+                <p>
+                    En esta sección se muestran los casos de rescate
+                    registrados en el sistema, obtenidos desde la base de datos.
+                </p>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Sistema de Control de Rescate y Adopción Animal</p>
+    </footer>
+
+    <script>
+        const listaRescates = document.getElementById('lista-rescates');
+
+        async function cargarRescates() {
+            try {
+                const respuesta = await fetch('/rescates');
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudieron consultar los rescates.');
+                }
+
+                const rescates = await respuesta.json();
+
+                listaRescates.replaceChildren();
+
+                if (rescates.length === 0) {
+                    const fila = document.createElement('tr');
+                    const celda = document.createElement('td');
+
+                    celda.colSpan = 5;
+                    celda.textContent = 'No hay rescates registrados.';
+
+                    fila.appendChild(celda);
+                    listaRescates.appendChild(fila);
+
+                    return;
+                }
+
+                rescates.forEach((rescate) => {
+                    const fila = document.createElement('tr');
+
+                    const codigo = document.createElement('td');
+                    codigo.textContent = 'R' +
+                        String(rescate.id).padStart(3, '0');
+
+                    const titulo = document.createElement('td');
+                    titulo.textContent = rescate.titulo;
+
+                    const categoria = document.createElement('td');
+                    categoria.textContent = rescate.categoria;
+
+                    const urgencia = document.createElement('td');
+                    urgencia.textContent = rescate.urgencia;
+
+                    const estado = document.createElement('td');
+                    estado.textContent = rescate.estado;
+
+                    fila.appendChild(codigo);
+                    fila.appendChild(titulo);
+                    fila.appendChild(categoria);
+                    fila.appendChild(urgencia);
+                    fila.appendChild(estado);
+
+                    listaRescates.appendChild(fila);
+                });
+
+            } catch (error) {
+                listaRescates.replaceChildren();
+
+                const fila = document.createElement('tr');
+                const celda = document.createElement('td');
+
+                celda.colSpan = 5;
+                celda.textContent = 'Error al cargar los rescates: ' +
+                    error.message;
+
+                fila.appendChild(celda);
+                listaRescates.appendChild(fila);
+            }
+        }
+
+        cargarRescates();
+    </script>
+
+</body>
+</html>

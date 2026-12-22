@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+            <p>Gestión de rescates y protección de animales</p>
+
+            <nav class="navegacion" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="reportar.html">Reportar rescate</a></li>
+                    <li><a href="rescates.html">Listado de rescates</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="seccion" aria-labelledby="bienvenida">
+            <h2 id="bienvenida">Bienvenidos al sistema</h2>
+            <p>
+                Esta plataforma permite organizar y consultar
+                información sobre animales rescatados,
+                facilitando su atención y seguimiento.
+            </p>
+        </section>
+
+        <section class="seccion" aria-labelledby="resumen">
+            <h2 id="resumen">Resumen del refugio</h2>
+
+            <div class="rejilla-tarjetas">
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3>Rescates registrados</h3>
+                        <p id="total-rescates">Cargando...</p>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3>Animales en atención médica</h3>
+                        <p id="total-tratamiento">Cargando...</p>
+                    </div>
+                </article>
+
+                <article class="tarjeta">
+                    <div class="tarjeta-contenido">
+                        <h3>Animales disponibles para adopción</h3>
+                        <p id="total-adopcion">Cargando...</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="seccion" aria-labelledby="servicios">
+            <h2 id="servicios">Servicios del sistema</h2>
+            <p>
+                Registre nuevos rescates y consulte
+                los casos existentes mediante el menú principal.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>
+            Sistema de Control de Rescate y Adopción Animal
+            - Proyecto académico UTM 2026
+        </p>
+    </footer>
+
+    <script>
+        const totalRescates = document.getElementById('total-rescates');
+        const totalTratamiento = document.getElementById('total-tratamiento');
+        const totalAdopcion = document.getElementById('total-adopcion');
+
+        async function cargarResumen() {
+            try {
+                const respuesta = await fetch('/rescates');
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudo consultar la información.');
+                }
+
+                const rescates = await respuesta.json();
+
+                const cantidadTotal = rescates.length;
+
+                const cantidadTratamiento = rescates.filter(
+                    rescate => rescate.estado === 'En Tratamiento'
+                ).length;
+
+                const cantidadAdopcion = rescates.filter(
+                    rescate => rescate.estado === 'En Adopción'
+                ).length;
+
+                totalRescates.textContent =
+                    cantidadTotal + ' casos registrados.';
+
+                totalTratamiento.textContent =
+                    cantidadTratamiento + ' animales en seguimiento veterinario.';
+
+                totalAdopcion.textContent =
+                    cantidadAdopcion + ' animales esperando un hogar.';
+
+            } catch (error) {
+                totalRescates.textContent = 'No disponible.';
+                totalTratamiento.textContent = 'No disponible.';
+                totalAdopcion.textContent = 'No disponible.';
+
+                console.error('Error al cargar el resumen:', error);
+            }
+        }
+
+        cargarResumen();
+    </script>
+
+</body>
+</html>
